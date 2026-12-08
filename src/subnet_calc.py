@@ -15,7 +15,10 @@ def calcular_subrede(cidr: str) -> dict:
 
 def executar_calculadora():
     cidr = input("Digite o IP/CIDR (ex: 192.168.1.10/24): ").strip()
-    resultado = calcular_subrede(cidr)
-    print(f"\n--- Resultado para {cidr} ---")
-    for chave, valor in resultado.items():
-        print(f"{chave.replace('_', ' ').capitalize()}: {valor}")
+    try:
+        resultado = calcular_subrede(cidr)
+        print(f"\n--- Resultado para {cidr} ---")
+        for chave, valor in resultado.items():
+            print(f"{chave.replace('_', ' ').capitalize()}: {valor}")
+    except ValueError:
+        print("[ERRO] Formato inválido. Utilize a notação IP/máscara (ex: 10.0.0.1/24).")
